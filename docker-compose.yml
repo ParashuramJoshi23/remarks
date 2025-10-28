@@ -7,9 +7,9 @@ services:
     container_name: remarks-converter
     volumes:
       # Mount your ReMarkable backup directory (xochitl)
-      - ${INPUT_DIR:-./input}:/input:ro
+      - ${HOME}/remarkable-backup/xochitl:/input:ro
       # Mount output directory
-      - ${OUTPUT_DIR:-./output}:/output
+      - ${HOME}/claude/remarkable-output:/output
     command: /input /output
     environment:
       - PYTHONUNBUFFERED=1
